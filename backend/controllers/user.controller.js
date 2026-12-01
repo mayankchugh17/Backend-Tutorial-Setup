@@ -1,5 +1,6 @@
 import User from "../models/user.model.js";
 import Redis from "ioredis";
+import { redis } from "../server.js";
 // GET method
 
 // 67 ms
@@ -14,9 +15,16 @@ export async function allUsers(req, res) {
 }
 
 // By redis
-// export async function redisUsers(req, res){
-//     const users = new 
-// }
+export async function redisUsers(req, res){
+    const users = await redis.get("users:all");     //Retrieve from redis
+    if(users)
+    {
+        return res.status(200).json({message:users})
+    }
+    const users_from_DB = await User.find({});
+    await redis.set("users:all", JSON.stringify(users_from_DB))     //Set value to redis
+    return res.status(200).json({message:users_from_DB})
+}
 
 // POST method
 export async function register(req, res){

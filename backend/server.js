@@ -14,7 +14,17 @@ app.listen(process.env.PORT || 8080, ()=>{
     connectDB();
 })
 
-const redis = new Redis(process.env.REDIS_URL);
+export const redis = new Redis(process.env.REDIS_URL);
+
+redis.on("connect", () => {
+  console.log("Redis Connected!");
+});
+redis.on("ready", () => {
+  console.log("Redis is ready to take commands!");
+});
+redis.on("error", (err) => {
+  console.error("Redis Error:", err.message);
+});
 
 app.get("/", (req, res)=>{
     res.status(201).json({message:"Welcome to Dashboard"});
