@@ -19,7 +19,7 @@ export async function redisUsers(req, res){
     const users = await redis.get("users:all");     //Retrieve from redis
     if(users)
     {
-        return res.status(200).json({message:users})
+        return res.status(200).json({message:JSON.parse(users)})
     }
     const users_from_DB = await User.find({});
     await redis.set("users:all", JSON.stringify(users_from_DB))     //Set value to redis
@@ -36,6 +36,7 @@ export async function register(req, res){
             return res.json({message:"User Already Exists!!!"});
         }
         const user = await User.create({name, email, password});
+
         return res.status(201).json({message: "User created sucessfully !!!", user})
     } catch (error) {
         console.error("User creation error", error)
