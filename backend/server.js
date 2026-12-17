@@ -27,7 +27,7 @@ redis.on("error", (err) => {
 });
 
 app.get("/", (req, res)=>{
-    res.status(201).json({message:"Welcome to Dashboard"});
+    res.status(201).json({message:`Welcome to Dashboard from ${process.env.NAME}`});
 })
 
 app.use("/user", userRoutes);
