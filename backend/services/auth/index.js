@@ -10,3 +10,7 @@ const PORT = process.env.PORT;
 app.listen(PORT || 8080, ()=>{
     console.log(`Server is listening on port ${PORT}`)
 })
+
+app.get("/", (req, res)=>{
+    return res.status(200).json({message:"Hello from Auth"})
+})
