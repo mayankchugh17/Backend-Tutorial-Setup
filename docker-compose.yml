@@ -1,0 +1,54 @@
+services:
+  nginx:
+    image: nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - ./nginx/nginx.config:/etc/nginx/nginx.conf
+  
+  gateway1:
+    build: ./backend/gateway/
+    env_file:
+      - ./backend/gateway/.env
+    environment:
+      - NAME=server1
+    ports:
+      - "8080:8080"
+  
+  gateway2:
+    build: ./backend/gateway
+    env_file:
+      - ./backend/gateway/.env
+    environment:
+      - NAME=server2
+    ports:
+      - "8081:8080"
+    
+  auth-service:
+    build: ./backend/services/auth
+    env_file:
+      - ./backend/services/auth/.env
+    environment:
+      - NAME=Auth_Service
+    ports:
+      - "3000:3000"
+  
+  order-service:
+    build: ./backend/services/orders
+    env_file:
+      - ./backend/services/orders/.env
+    environment:
+      - NAME=Order_service
+    ports:
+      - "3001:3001"
+
+  product-service:
+    build: ./backend/services/product
+    env_file:
+      - ./backend/services/product/.env
+    environment:
+      - NAME=Product_service
+    ports:
+      - "3002:3002"
+  
+  
